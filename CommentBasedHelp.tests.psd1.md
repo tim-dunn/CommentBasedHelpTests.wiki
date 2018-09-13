@@ -20,6 +20,7 @@ Path = @(
 This nulls out the help text for -Path in all functions. This will always pass Pester. Use this when a parameter name is  used in multiple ways so no single consistent text can be found.
 
 ## Example
+```PowerShell
 PropertyName = @(
 
     # squash everything after the verb
@@ -39,6 +40,7 @@ PropertyName = @(
 
 'Value' and 'key/value pair' are used interchangeably, so the second pattern rewrites them to the same string.
 
+## Example
 ```PowerShell
 SectionName = @(
     # normalize 'name' and 'name(s)'
@@ -48,6 +50,8 @@ SectionName = @(
     }
 )
 ```
+Some functions specify a singular value for `-SectionName`, while others might take a `[string[]]`. To reflect that, the help text might specify "name" and "name(s)." This pattern rewrites to mask out the '(s)' bit of syntactic sugar.
+
 # `ExcludeParameterDescriptionConsistencyCheck`
 
 This hashkey's value is itself a `[hashtable]`, using parameter names for the internal hashtable's key and `[string[]]` arrays for each hashkey's value. Each name in the array corresponds to one function for which the parameter name is excluded from consistency checking
